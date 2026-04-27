@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>📊 Admin Panel</h2>
+
+    <p id="welcome"></p>
+
+    <button onclick="showSection('home')">🏠 Home</button>
+    <button onclick="showSection('add')">➕ Add Student</button>
+    <button onclick="showSection('view')">📋 Students</button>
+    <button onclick="logout()">🚪 Logout</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- HOME DASHBOARD -->
+    <div id="homeSection">
+
+        <h1>Dashboard Overview</h1>
+
+        <div class="cards">
+
+            <div class="card-box">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="card-box">
+                <h3>Active Users</h3>
+                <p>1</p>
+            </div>
+
+            <div class="card-box">
+                <h3>System Status</h3>
+                <p>Online</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ADD -->
+    <div id="addSection" class="card" style="display:none;">
+        <h2>Add Student</h2>
+
+        <input type="text" id="name" placeholder="Name">
+        <input type="text" id="roll" placeholder="Roll No">
+        <input type="text" id="course" placeholder="Course">
+
+        <button onclick="addStudent()">Add</button>
+    </div>
+
+    <!-- VIEW -->
+    <div id="viewSection" class="card" style="display:none;">
+        <h2>Student List</h2>
+
+        <input type="text" id="search" placeholder="Search..." onkeyup="searchStudent()">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll</th>
+                    <th>Course</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentList"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
